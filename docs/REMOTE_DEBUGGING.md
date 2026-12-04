@@ -1,0 +1,47 @@
+# Remote debugging feasibility
+
+## Current architecture
+
+Hekate is a bare-metal Tegra X1 bootloader, not a Linux userspace. Its BDK has
+USB device-gadget support for UMS and HID. The XUSB device implementation is
+present in `bdk/usb/xusbd.c`, but its USB 3 device-role setup and event handling
+still contain explicit `TODO USB3` markers. USB 3 descriptors or clock setup
+alone do not establish working SuperSpeed data transfer.
+
+The Nyx launch menu reads boot entries from `bootloader/hekate_ipl.ini`; Hekate
+already has configuration and autoboot mechanisms. Launching an entry calls
+internal boot code rather than a general-purpose command interpreter.
+
+## Requested features
+
+### USB 3
+
+This is the most plausible bootloader-side feature, but it is a hardware and
+controller project, not just a descriptor change. Complete XUSB device-mode
+role selection, SuperSpeed PHY/link initialization, endpoint handling,
+disconnect/reset behavior, and fallback to USB 2. Test on Switch revisions
+including OLED before enabling it by default.
+
+### Wireless storage and SSH
+
+The current bootloader has no Wi-Fi/network stack or SSH service. Adding these
+would require substantial driver, protocol, memory-management, and security
+work in a privileged pre-OS environment. Use the booted L4T Linux system for
+Wi-Fi, network filesystems, and SSH instead.
+
+### Command-driven GUI control
+
+A host command channel that can launch entries or call internal functions is a
+remote boot-control interface. Do not add an unauthenticated command endpoint.
+If automation is needed, prefer existing Hekate configuration/autoboot
+features. Any future host protocol should be narrowly scoped, authenticated,
+require visible on-device confirmation for boot actions, and start with
+read-only status/log export.
+
+## Source landmarks
+
+- `bdk/usb/xusbd.c`: Tegra XUSB device-mode implementation and USB 3 TODOs.
+- `bdk/usb/usbd.c`: USB 2 OTG device-mode path.
+- `bdk/usb/usb_descriptors.c`: current UMS and HID gadget descriptors.
+- `bootloader/main.c`: boot-entry parsing and dispatch.
+- `README.md`: documented `hekate_ipl.ini` entries and autoboot settings.

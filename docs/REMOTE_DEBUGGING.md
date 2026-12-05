@@ -48,11 +48,17 @@ Wi-Fi, network filesystems, and SSH instead.
 ### Command-driven GUI control
 
 A host command channel that can launch entries or call internal functions is a
-remote boot-control interface. Do not add an unauthenticated command endpoint.
-If automation is needed, prefer existing Hekate configuration/autoboot
-features. Any future host protocol should be narrowly scoped, authenticated,
-require visible on-device confirmation for boot actions, and start with
-read-only status/log export.
+remote boot-control interface. Nyx currently polls touch and Joy-Con input from
+its LVGL loop; its USB UMS/HID tools run blocking gadget loops and cannot serve
+as a concurrent command transport. The UART receive helper is blocking and is
+used by Joy-Con handling, not as a host console.
+
+If host control is pursued, start with a non-blocking, USB-tethered channel
+pumped from the Nyx loop and a fixed allowlist for navigation and read-only
+status/log export. Require visible on-device confirmation for boot, power, and
+storage-write actions. Do not dispatch arbitrary function names, pointers, or
+boot-entry commands from a host. For unattended boot selection, prefer the
+existing `hekate_ipl.ini` and autoboot configuration.
 
 ## Source landmarks
 

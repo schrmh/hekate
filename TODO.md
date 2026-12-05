@@ -11,9 +11,10 @@ does not imply that these features are currently implemented.
   it by default. Keep USB3 opt-in until those tests pass.
 - [ ] Keep network storage and SSH in the booted Linux environment rather than
   adding a network server to the bootloader.
-- [ ] If host-driven menu control is pursued, define a narrow, authenticated
-  protocol with on-device confirmation. Do not expose arbitrary Hekate function
-  calls or boot-entry launches to unauthenticated USB/network clients.
+- [ ] Prototype a non-blocking, USB-tethered Nyx control channel for navigation
+  and read-only diagnostics. Pump it from the GUI loop; require visible
+  on-device confirmation for boot, power, and storage-write actions. Never
+  dispatch arbitrary function names or pointers from host input.
 - [ ] Prefer a read-only diagnostic/export interface before adding remote
   actions; document the protocol and its threat model before implementation.
 

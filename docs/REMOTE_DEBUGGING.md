@@ -29,6 +29,15 @@ USB 3 device-role selection, SuperSpeed descriptors, and parts of endpoint and
 port-change handling remain incomplete. Do not set the SuperSpeed speed bit
 until the full path is implemented and validated on hardware.
 
+Upstream issue [#644](https://github.com/CTCaer/hekate/issues/644) tracks USB 3
+UMS. Pull request
+[#1315](https://github.com/CTCaer/hekate/pull/1315) is an opt-in implementation
+with a new XUSB PHY path and UMS descriptors; its author reports testing on an
+OLED Switch. The PR also adds Windows NAND-backup scripts. As of this review it
+is open with no recorded PR reviews or CI checks. Its Hekate/Nyx build succeeds
+in an isolated worktree, but that does not verify USB enumeration or safety on
+other hardware. Review this work before starting a parallel implementation.
+
 ### Wireless storage and SSH
 
 The current bootloader has no Wi-Fi/network stack or SSH service. Adding these

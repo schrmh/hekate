@@ -22,6 +22,13 @@ role selection, SuperSpeed PHY/link initialization, endpoint handling,
 disconnect/reset behavior, and fallback to USB 2. Test on Switch revisions
 including OLED before enabling it by default.
 
+The current BOS descriptor advertises full- and high-speed only
+(`wSpeedsSupported = 0x6`). The `XUSB_SUPER_SPEED` enum and dormant endpoint
+branches in `xusbd.c` do not mean SuperSpeed is implemented: regulator setup,
+USB 3 device-role selection, SuperSpeed descriptors, and parts of endpoint and
+port-change handling remain incomplete. Do not set the SuperSpeed capability
+bit until the full path is implemented and validated on hardware.
+
 ### Wireless storage and SSH
 
 The current bootloader has no Wi-Fi/network stack or SSH service. Adding these

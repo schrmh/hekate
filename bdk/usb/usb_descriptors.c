@@ -149,6 +149,7 @@ static usb_dev_bot_t usb_device_binary_object_descriptor =
 	.bDescriptorTypeCap1    = USB_DESCRIPTOR_DEVICE_BINARY_OBJECT_CAP,
 	.bDevCapabilityTypeCap1 = 3,   // USB3.
 	.bmAttributesCap1       = 0,
+	// Keep SuperSpeed unadvertised until XUSB device mode is complete.
 	.wSpeedsSupported       = 0x6, // FS | HS.
 	.bFunctionalitySupport  = 1,   // FS and above.
 	.bU1DevExitLat          = 0,

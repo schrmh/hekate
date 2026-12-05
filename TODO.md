@@ -5,7 +5,7 @@ does not imply that these features are currently implemented.
 
 - [ ] Complete Tegra XUSB SuperSpeed device mode: regulator/PHY setup, device
   port role, per-speed descriptors and endpoint contexts, and reset/disconnect
-  handling. Keep the SuperSpeed capability unadvertised until this is complete.
+  handling. Keep the SuperSpeed speed bit clear until this is complete.
 - [ ] Hardware-test SuperSpeed enumeration and sustained UMS/HID transfers,
   plus suspend/resume, reset, disconnect, USB 2 fallback, and both Switch
   revisions before enabling it by default.

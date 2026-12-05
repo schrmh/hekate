@@ -35,8 +35,9 @@ UMS. Pull request
 with a new XUSB PHY path and UMS descriptors; its author reports testing on an
 OLED Switch. The PR also adds Windows NAND-backup scripts. As of this review it
 is open with no recorded PR reviews or CI checks. Its Hekate/Nyx build succeeds
-in an isolated worktree, but that does not verify USB enumeration or safety on
-other hardware. Review this work before starting a parallel implementation.
+in an isolated worktree, and both added backup scripts pass syntax checks. That
+does not verify USB enumeration, backup behavior on Windows, or safety on other
+hardware. Review this work before starting a parallel implementation.
 
 ### Wireless storage and SSH
 

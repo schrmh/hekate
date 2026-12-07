@@ -52,7 +52,10 @@ typedef struct _gamepad_report_t
 	u8 btn10:1;
 	u8 btn11:1;
 	u8 btn12:1;
+	u8 btn13:1;
+	u8 btn14:1;
 } __attribute__((packed)) gamepad_report_t;
+static_assert(sizeof(gamepad_report_t) == 7, "USB gamepad HID report size is wrong!");
 
 typedef struct _jc_cal_t
 {
@@ -289,8 +292,8 @@ static int _jc_poll(gamepad_report_t *rpt)
 	rpt->btn11 = jc_pad->l3;
 	rpt->btn12 = jc_pad->r3;
 
-	//rpt->btn13 = jc_pad->cap;
-	//rpt->btn14 = jc_pad->home;
+	rpt->btn13 = jc_pad->cap;
+	rpt->btn14 = jc_pad->home;
 
 	if (!memcmp(rpt, &prev_rpt, sizeof(gamepad_report_t)))
 		return INPUT_POLL_NO_PACKET;

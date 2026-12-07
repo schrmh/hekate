@@ -186,7 +186,7 @@ static lv_res_t _create_mbox_hid(usb_ctxt_t *usbs)
 	s_printf(txt_buf, "#FF8000 HID Emulation#\n\n#C7EA46 Device:# ");
 
 	if (usbs->type == USB_HID_GAMEPAD)
-		strcat(txt_buf, "Gamepad");
+		strcat(txt_buf, "Gamepad (14 buttons: Home + Capture)");
 	else
 		strcat(txt_buf, "Touchpad");
 
